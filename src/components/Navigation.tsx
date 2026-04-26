@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, ShoppingBag, User, Search } from 'lucide-react';
+import { Menu, X, ShoppingBag, User, Search, MoonStar, SunMedium } from 'lucide-react';
 import { useCart } from '@/hooks/useCart';
 import { useToast } from '@/components/Toast';
 
@@ -7,9 +7,17 @@ interface NavigationProps {
   onLoginClick: () => void;
   isLoggedIn: boolean;
   userName: string;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
 }
 
-export default function Navigation({ onLoginClick, isLoggedIn, userName }: NavigationProps) {
+export default function Navigation({
+  onLoginClick,
+  isLoggedIn,
+  userName,
+  theme,
+  onToggleTheme,
+}: NavigationProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const { totalItems, setIsCartOpen } = useCart();
@@ -63,56 +71,59 @@ export default function Navigation({ onLoginClick, isLoggedIn, userName }: Navig
 
   return (
     <>
-      {/* Fixed Navigation */}
-      <nav 
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-          isScrolled 
-            ? 'bg-white/90 backdrop-blur-xl border-b border-neutral-100 shadow-sm' 
-            : 'bg-transparent'
+      <nav
+        className={`fixed left-0 right-0 top-0 z-50 transition-all duration-500 ${
+          isScrolled ? 'border-b shadow-sm' : 'bg-transparent'
         }`}
+        style={isScrolled ? { background: 'var(--panel)', borderColor: 'var(--line)' } : undefined}
       >
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 lg:h-20">
-            {/* Logo */}
-            <button 
-              onClick={() => scrollToSection('hero')}
-              className="flex items-center gap-1 group"
-            >
-              <span className="logo-text text-xl lg:text-2xl text-neutral-900 group-hover:text-emerald-600 transition-colors">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8">
+          <div className="flex h-16 items-center justify-between lg:h-20">
+            <button onClick={() => scrollToSection('hero')} className="flex items-center gap-1 group">
+              <span className="logo-text text-xl text-[color:var(--text-primary)] transition-colors group-hover:text-[color:var(--accent-strong)] lg:text-2xl">
                 mummy&apos;s
               </span>
-              <span className="logo-text text-xl lg:text-2xl text-emerald-500">
-                boys
-              </span>
+              <span className="logo-text text-xl text-[color:var(--accent-strong)] lg:text-2xl">boys</span>
             </button>
 
-            {/* Desktop Nav Links */}
-            <div className="hidden lg:flex items-center gap-1">
+            <div className="hidden items-center gap-1 lg:flex">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => scrollToSection(link.id)}
-                  className="px-4 py-2 font-tech text-sm tracking-wider text-neutral-600 hover:text-neutral-900 rounded-lg hover:bg-neutral-50 transition-all uppercase"
+                  className="rounded-lg px-4 py-2 font-tech text-sm uppercase tracking-wider text-[color:var(--text-secondary)] transition-all hover:bg-white/5 hover:text-[color:var(--text-primary)]"
                 >
                   {link.label}
                 </button>
               ))}
             </div>
 
-            {/* Right Side */}
             <div className="flex items-center gap-1">
-              {/* Search */}
-              <button 
+              <button
+                onClick={onToggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="theme-toggle hidden sm:inline-flex"
+              >
+                <span
+                  className="theme-toggle-thumb"
+                  style={{ left: theme === 'dark' ? 'calc(100% - 3rem)' : '0.25rem' }}
+                />
+                <span className="relative z-10 flex w-full items-center justify-between px-2 text-[color:var(--text-secondary)]">
+                  <SunMedium className="h-4 w-4" />
+                  <MoonStar className="h-4 w-4" />
+                </span>
+              </button>
+
+              <button
                 onClick={() => {
                   document.getElementById('shop-vibe')?.scrollIntoView({ behavior: 'smooth' });
                   showToast('Search is curated here. Use the category rail to move fast.', 'info');
                 }}
-                className="hidden sm:flex p-2.5 text-neutral-500 hover:text-neutral-900 hover:bg-neutral-100 rounded-xl transition-all"
+                className="hidden rounded-xl p-2.5 text-[color:var(--text-muted)] transition-all hover:bg-white/5 hover:text-[color:var(--text-primary)] sm:flex"
               >
-                <Search className="w-5 h-5" />
+                <Search className="h-5 w-5" />
               </button>
 
-              {/* Login */}
               <button
                 onClick={() => {
                   if (isLoggedIn) {
@@ -122,106 +133,114 @@ export default function Navigation({ onLoginClick, isLoggedIn, userName }: Navig
 
                   onLoginClick();
                 }}
-                className={`hidden sm:flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all ${
-                  isLoggedIn 
-                    ? 'bg-emerald-50 text-emerald-700' 
-                    : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100'
+                className={`hidden items-center gap-2 rounded-xl px-4 py-2.5 transition-all sm:flex ${
+                  isLoggedIn
+                    ? 'bg-[color:var(--accent-wash)] text-[color:var(--accent)]'
+                    : 'text-[color:var(--text-secondary)] hover:bg-white/5 hover:text-[color:var(--text-primary)]'
                 }`}
               >
-                <User className="w-5 h-5" />
-                <span className="font-tech text-sm tracking-wider">
-                  {isLoggedIn ? userName : 'Sign in'}
-                </span>
+                <User className="h-5 w-5" />
+                <span className="font-tech text-sm tracking-wider">{isLoggedIn ? userName : 'Sign in'}</span>
               </button>
 
-              {/* Cart */}
               <button
                 onClick={() => setIsCartOpen(true)}
-                className="relative flex items-center gap-2 px-4 py-2.5 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 rounded-xl transition-all"
+                className="relative flex items-center gap-2 rounded-xl px-4 py-2.5 text-[color:var(--text-secondary)] transition-all hover:bg-white/5 hover:text-[color:var(--text-primary)]"
               >
-                <ShoppingBag className="w-5 h-5" />
-                <span className="hidden sm:inline font-tech text-sm tracking-wider">Cart</span>
+                <ShoppingBag className="h-5 w-5" />
+                <span className="hidden font-tech text-sm tracking-wider sm:inline">Cart</span>
                 {totalItems > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 sm:top-1 sm:right-1 min-w-[18px] h-[18px] px-1 bg-emerald-500 text-white text-xs font-bold rounded-full flex items-center justify-center font-tech">
+                  <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[color:var(--accent-strong)] px-1 font-tech text-xs font-bold text-[color:var(--accent-ink)] sm:right-1 sm:top-1">
                     {totalItems}
                   </span>
                 )}
               </button>
 
-              {/* Mobile Menu */}
               <button
                 onClick={() => setIsMenuOpen(true)}
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-menu-panel"
                 aria-label="Open site menu"
-                className="lg:hidden p-2.5 text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 rounded-xl transition-all"
+                className="rounded-xl p-2.5 text-[color:var(--text-secondary)] transition-all hover:bg-white/5 hover:text-[color:var(--text-primary)] lg:hidden"
               >
-                <Menu className="w-5 h-5" />
+                <Menu className="h-5 w-5" />
               </button>
             </div>
           </div>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
-      <div
-        className={`fixed inset-0 z-[100] transition-all duration-300 ${
-          isMenuOpen ? 'visible' : 'invisible'
-        }`}
-      >
-        {/* Backdrop */}
-        <div 
-          className={`absolute inset-0 bg-black/20 backdrop-blur-sm transition-opacity ${
+      <div className={`fixed inset-0 z-[100] transition-all duration-300 ${isMenuOpen ? 'visible' : 'invisible'}`}>
+        <div
+          className={`absolute inset-0 bg-black/50 backdrop-blur-sm transition-opacity ${
             isMenuOpen ? 'opacity-100' : 'opacity-0'
           }`}
           onClick={() => setIsMenuOpen(false)}
         />
 
-        {/* Menu Panel */}
         <div
           id="mobile-menu-panel"
           role="dialog"
           aria-modal="true"
           aria-label="Site menu"
-          className={`absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white shadow-2xl transition-transform duration-500 ${
+          className={`absolute bottom-0 right-0 top-0 w-full max-w-sm transition-transform duration-500 ${
             isMenuOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
-          style={{ transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)' }}
+          style={{
+            background: 'var(--panel-strong)',
+            boxShadow: '0 24px 64px rgba(0,0,0,0.34)',
+            transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
+          }}
         >
-          <div className="flex flex-col h-full">
-            {/* Header */}
-            <div className="flex items-center justify-between p-6 border-b border-neutral-100">
+          <div className="flex h-full flex-col">
+            <div className="flex items-center justify-between border-b p-6" style={{ borderColor: 'var(--line)' }}>
               <span className="logo-text text-lg">
-                mummy&apos;s<span className="text-emerald-500">boys</span>
+                mummy&apos;s<span className="text-[color:var(--accent-strong)]">boys</span>
               </span>
               <button
                 onClick={() => setIsMenuOpen(false)}
-                className="p-2 text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 rounded-lg transition-all"
+                className="rounded-lg p-2 text-[color:var(--text-muted)] transition-all hover:bg-white/5 hover:text-[color:var(--text-primary)]"
               >
-                <X className="w-5 h-5" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Links */}
             <div className="flex-1 overflow-auto py-4">
-              <div className="px-4 space-y-1">
+              <div className="px-4 pb-4">
+                <button
+                  onClick={onToggleTheme}
+                  className="theme-toggle w-full"
+                  aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                >
+                  <span
+                    className="theme-toggle-thumb"
+                    style={{ left: theme === 'dark' ? 'calc(100% - 3rem)' : '0.25rem' }}
+                  />
+                  <span className="relative z-10 flex w-full items-center justify-between px-3 font-tech text-sm uppercase tracking-[0.2em] text-[color:var(--text-secondary)]">
+                    <span>Light</span>
+                    <span>Dark</span>
+                  </span>
+                </button>
+              </div>
+
+              <div className="space-y-1 px-4">
                 {navLinks.map((link) => (
                   <button
                     key={link.id}
                     onClick={() => scrollToSection(link.id)}
-                    className="w-full flex items-center justify-between px-4 py-3.5 text-left text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 rounded-xl transition-all font-tech tracking-wider uppercase"
+                    className="flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left font-tech uppercase tracking-wider text-[color:var(--text-secondary)] transition-all hover:bg-white/5 hover:text-[color:var(--text-primary)]"
                   >
                     <span>{link.label}</span>
-                    <span className="text-emerald-500">→</span>
+                    <span className="text-[color:var(--accent-strong)]">&rarr;</span>
                   </button>
                 ))}
               </div>
 
               <div className="mt-6 px-6">
-                <div className="h-px bg-neutral-100" />
+                <div className="h-px" style={{ background: 'var(--line)' }} />
               </div>
 
-              <div className="px-4 mt-4 space-y-1">
+              <div className="mt-4 space-y-1 px-4">
                 <button
                   onClick={() => {
                     setIsMenuOpen(false);
@@ -233,9 +252,9 @@ export default function Navigation({ onLoginClick, isLoggedIn, userName }: Navig
 
                     onLoginClick();
                   }}
-                  className="w-full flex items-center gap-3 px-4 py-3.5 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 rounded-xl transition-all font-tech tracking-wider"
+                  className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 font-tech tracking-wider text-[color:var(--text-secondary)] transition-all hover:bg-white/5 hover:text-[color:var(--text-primary)]"
                 >
-                  <User className="w-5 h-5" />
+                  <User className="h-5 w-5" />
                   <span>{isLoggedIn ? 'My Account' : 'Sign in'}</span>
                 </button>
                 <button
@@ -243,19 +262,16 @@ export default function Navigation({ onLoginClick, isLoggedIn, userName }: Navig
                     setIsMenuOpen(false);
                     setIsCartOpen(true);
                   }}
-                  className="w-full flex items-center gap-3 px-4 py-3.5 text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 rounded-xl transition-all font-tech tracking-wider"
+                  className="flex w-full items-center gap-3 rounded-xl px-4 py-3.5 font-tech tracking-wider text-[color:var(--text-secondary)] transition-all hover:bg-white/5 hover:text-[color:var(--text-primary)]"
                 >
-                  <ShoppingBag className="w-5 h-5" />
+                  <ShoppingBag className="h-5 w-5" />
                   <span>Cart{totalItems > 0 ? ` (${totalItems})` : ''}</span>
                 </button>
               </div>
             </div>
 
-            {/* Footer */}
-            <div className="p-6 border-t border-neutral-100 bg-neutral-50/50">
-              <p className="label-tech text-neutral-400 text-center">
-                © 2026 mummy&apos;s boys
-              </p>
+            <div className="border-t p-6" style={{ borderColor: 'var(--line)', background: 'rgba(255,255,255,0.03)' }}>
+              <p className="label-tech text-center text-[color:var(--text-muted)]">&copy; 2026 mummy&apos;s boys</p>
             </div>
           </div>
         </div>

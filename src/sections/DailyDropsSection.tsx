@@ -33,7 +33,7 @@ export default function DailyDropsSection({ onProductClick }: DailyDropsSectionP
     <section
       ref={sectionRef}
       id="daily-drops"
-      className="relative py-24 bg-white overflow-hidden"
+      className="relative overflow-hidden py-24"
     >
       {/* Background */}
       <div className="absolute inset-0 bg-grid-future opacity-50" />
@@ -42,12 +42,12 @@ export default function DailyDropsSection({ onProductClick }: DailyDropsSectionP
         {/* Header */}
         <div className={`flex flex-col md:flex-row md:items-end md:justify-between mb-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500 rounded-lg mb-4">
-              <Zap className="w-4 h-4 text-white" />
-              <span className="label-tech text-white">Live Now</span>
+            <div className="eyebrow-pill mb-4">
+              <Zap className="h-4 w-4 text-[color:var(--accent-strong)]" />
+              <span className="label-tech text-[color:var(--text-secondary)]">Live Now</span>
             </div>
-            <h2 className="display-section text-neutral-900">Daily Drops</h2>
-            <p className="font-tech text-neutral-500 mt-2 tracking-wide">
+            <h2 className="display-section text-[color:var(--text-primary)]">Daily Drops</h2>
+            <p className="mt-2 font-tech tracking-wide text-[color:var(--text-secondary)]">
               FRESH ARRIVALS. LIMITED QUANTITIES. MAXIMUM STYLE.
             </p>
           </div>
@@ -83,29 +83,29 @@ export default function DailyDropsSection({ onProductClick }: DailyDropsSectionP
                 {/* Overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 
-                {/* Quick View */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all transform translate-y-4 group-hover:translate-y-0">
-                  <span className="px-6 py-3 bg-white text-neutral-900 font-tech font-semibold text-sm tracking-wider rounded-lg shadow-lg">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
+
+                <div className="absolute inset-0 flex translate-y-4 items-center justify-center opacity-0 transition-all group-hover:translate-y-0 group-hover:opacity-100">
+                  <span className="panel-surface-strong rounded-full px-6 py-3 font-tech text-sm font-semibold tracking-wider text-[color:var(--text-primary)]">
                     QUICK VIEW
                   </span>
                 </div>
-                
-                {/* Category */}
-                <span className="absolute top-4 left-4 px-3 py-1.5 bg-white/90 backdrop-blur text-neutral-700 text-xs font-bold rounded-lg">
+
+                <span className="absolute left-4 top-4 rounded-full border border-white/10 bg-black/35 px-3 py-1.5 text-xs font-bold text-white/82 backdrop-blur">
                   {product.category}
                 </span>
               </div>
               
               {/* Info */}
               <div className="p-5">
-                <h3 className="font-tech font-semibold text-lg text-neutral-900 group-hover:text-emerald-600 transition-colors tracking-wide">
+                <h3 className="font-tech text-lg font-semibold tracking-wide text-[color:var(--text-primary)] transition-colors group-hover:text-[color:var(--accent)]">
                   {product.name}
                 </h3>
                 <div className="flex items-center justify-between mt-3">
-                  <p className="font-future text-xl text-emerald-600">
+                  <p className="font-future text-xl text-[color:var(--accent)]">
                     ${product.price}
                   </p>
-                  <button className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-neutral-600 hover:bg-emerald-500 hover:text-white transition-all">
+                  <button className="flex h-10 w-10 items-center justify-center rounded-xl border border-[color:var(--line)] bg-white/5 text-[color:var(--text-secondary)] transition-all hover:bg-[color:var(--accent)] hover:text-[color:var(--accent-ink)]">
                     <ArrowRight className="w-5 h-5" />
                   </button>
                 </div>

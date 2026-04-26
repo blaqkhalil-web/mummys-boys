@@ -56,33 +56,24 @@ export default function CartDrawer() {
 
   return (
     <>
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/30 backdrop-blur-sm z-[100] transition-opacity"
-        onClick={() => setIsCartOpen(false)}
-      />
+      <div className="fixed inset-0 z-[100] bg-black/50 backdrop-blur-sm transition-opacity" onClick={() => setIsCartOpen(false)} />
 
-      {/* Drawer */}
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="cart-drawer-title"
-        className="fixed right-0 top-0 h-full w-full max-w-md bg-white z-[101] shadow-2xl flex flex-col"
+        className="panel-surface-strong fixed right-0 top-0 z-[101] flex h-full w-full max-w-md flex-col"
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-6 py-5 border-b border-neutral-100">
+        <div className="flex items-center justify-between border-b px-6 py-5" style={{ borderColor: 'var(--line)' }}>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-emerald-50 rounded-xl flex items-center justify-center">
-              <ShoppingBag className="w-5 h-5 text-emerald-600" />
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[color:var(--accent-wash)]">
+              <ShoppingBag className="h-5 w-5 text-[color:var(--accent)]" />
             </div>
             <div>
-              <h2
-                id="cart-drawer-title"
-                className="font-tech font-semibold text-lg text-neutral-900 tracking-wide"
-              >
+              <h2 id="cart-drawer-title" className="font-tech text-lg font-semibold tracking-wide text-[color:var(--text-primary)]">
                 Your Cart
               </h2>
-              <p className="font-tech text-sm text-neutral-500">
+              <p className="font-tech text-sm text-[color:var(--text-secondary)]">
                 {totalItems} {totalItems === 1 ? 'item' : 'items'}
               </p>
             </div>
@@ -90,24 +81,23 @@ export default function CartDrawer() {
           <button
             onClick={() => setIsCartOpen(false)}
             aria-label="Close cart"
-            className="p-2 text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 rounded-lg transition-all"
+            className="rounded-lg p-2 text-[color:var(--text-muted)] transition-all hover:bg-white/5 hover:text-[color:var(--text-primary)]"
           >
-            <X className="w-5 h-5" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Cart Items */}
         <div className="flex-1 overflow-y-auto p-6">
           {items.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center py-12">
-              <div className="w-20 h-20 bg-neutral-50 rounded-2xl flex items-center justify-center mb-6">
-                <ShoppingBag className="w-10 h-10 text-neutral-300" />
+            <div className="flex h-full flex-col items-center justify-center py-12 text-center">
+              <div className="mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-white/5">
+                <ShoppingBag className="h-10 w-10 text-[color:var(--text-muted)]" />
               </div>
-              <h3 className="font-tech font-semibold text-lg text-neutral-900 mb-2 tracking-wide">Your cart is empty</h3>
-              <p className="text-neutral-500 text-sm mb-8 max-w-xs">
+              <h3 className="mb-2 font-tech text-lg font-semibold tracking-wide text-[color:var(--text-primary)]">Your cart is empty</h3>
+              <p className="mb-8 max-w-xs text-sm text-[color:var(--text-secondary)]">
                 The rail is still untouched. Start with the denim and build from there.
               </p>
-              <button 
+              <button
                 onClick={() => {
                   setIsCartOpen(false);
                   document.getElementById('shop-vibe')?.scrollIntoView({ behavior: 'smooth' });
@@ -120,66 +110,49 @@ export default function CartDrawer() {
           ) : (
             <div className="space-y-4">
               {items.map((item) => (
-                <div
-                  key={`${item.id}-${item.size}`}
-                  className="flex gap-4 p-4 bg-neutral-50 rounded-2xl group hover:bg-neutral-100 transition-colors"
-                >
-                  {/* Image */}
-                  <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 bg-white">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="w-full h-full object-cover"
-                    />
+                <div key={`${item.id}-${item.size}`} className="panel-surface group flex gap-4 rounded-2xl p-4">
+                  <div className="h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl bg-white/5">
+                    <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
                   </div>
 
-                  {/* Details */}
-                  <div className="flex-1 min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-tech font-semibold text-neutral-900 text-sm line-clamp-2 tracking-wide">
+                      <h3 className="line-clamp-2 font-tech text-sm font-semibold tracking-wide text-[color:var(--text-primary)]">
                         {item.name}
                       </h3>
                       <button
                         onClick={() => handleRemove(item.id, item.size, item.name)}
                         aria-label={`Remove ${item.name} from cart`}
-                        className="p-1.5 text-neutral-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                        className="rounded-lg p-1.5 text-[color:var(--text-muted)] opacity-100 transition-all hover:bg-[#ff8f56]/10 hover:text-[#ff8f56] sm:opacity-0 sm:group-hover:opacity-100"
                       >
-                        <Trash2 className="w-4 h-4" />
+                        <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
-                    
-                    {item.size && (
-                      <p className="font-tech text-xs text-neutral-500 mt-1">
-                        Size: {item.size}
-                      </p>
-                    )}
-                    
-                    <div className="flex items-center justify-between mt-3">
-                      {/* Quantity */}
+
+                    {item.size && <p className="mt-1 font-tech text-xs text-[color:var(--text-secondary)]">Size: {item.size}</p>}
+
+                    <div className="mt-3 flex items-center justify-between">
                       <div className="flex items-center gap-2">
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity - 1, item.size)}
                           aria-label={`Decrease quantity of ${item.name}`}
-                          className="w-7 h-7 flex items-center justify-center bg-white border border-neutral-200 rounded-lg text-neutral-600 hover:border-emerald-500 hover:text-emerald-600 transition-all"
+                          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[color:var(--line)] bg-white/5 text-[color:var(--text-secondary)] transition-all hover:border-[color:var(--accent)] hover:text-[color:var(--accent)]"
                         >
-                          <Minus className="w-3 h-3" />
+                          <Minus className="h-3 w-3" />
                         </button>
-                        <span className="w-8 text-center font-tech font-semibold text-sm">
+                        <span className="w-8 text-center font-tech text-sm font-semibold text-[color:var(--text-primary)]">
                           {item.quantity}
                         </span>
                         <button
                           onClick={() => updateQuantity(item.id, item.quantity + 1, item.size)}
                           aria-label={`Increase quantity of ${item.name}`}
-                          className="w-7 h-7 flex items-center justify-center bg-white border border-neutral-200 rounded-lg text-neutral-600 hover:border-emerald-500 hover:text-emerald-600 transition-all"
+                          className="flex h-7 w-7 items-center justify-center rounded-lg border border-[color:var(--line)] bg-white/5 text-[color:var(--text-secondary)] transition-all hover:border-[color:var(--accent)] hover:text-[color:var(--accent)]"
                         >
-                          <Plus className="w-3 h-3" />
+                          <Plus className="h-3 w-3" />
                         </button>
                       </div>
 
-                      {/* Price */}
-                      <p className="font-future font-semibold text-emerald-600">
-                        ${(item.price * item.quantity).toFixed(2)}
-                      </p>
+                      <p className="font-future font-semibold text-[color:var(--accent)]">${(item.price * item.quantity).toFixed(2)}</p>
                     </div>
                   </div>
                 </div>
@@ -188,39 +161,35 @@ export default function CartDrawer() {
           )}
         </div>
 
-        {/* Footer */}
         {items.length > 0 && (
-          <div className="p-6 border-t border-neutral-100 bg-neutral-50/50 space-y-4">
+          <div className="space-y-4 border-t p-6" style={{ borderColor: 'var(--line)', background: 'rgba(255,255,255,0.03)' }}>
             <div className="space-y-2">
               <div className="flex items-center justify-between text-sm">
-                <span className="font-tech text-neutral-500">Subtotal</span>
-                <span className="font-tech font-semibold text-neutral-900">${totalPrice.toFixed(2)}</span>
+                <span className="font-tech text-[color:var(--text-secondary)]">Subtotal</span>
+                <span className="font-tech font-semibold text-[color:var(--text-primary)]">${totalPrice.toFixed(2)}</span>
               </div>
               <div className="flex items-center justify-between text-sm">
-                <span className="font-tech text-neutral-500">Shipping</span>
-                <span className="font-tech text-emerald-600 font-semibold">Free</span>
+                <span className="font-tech text-[color:var(--text-secondary)]">Shipping</span>
+                <span className="font-tech font-semibold text-[color:var(--accent)]">Free</span>
               </div>
-              <div className="h-px bg-neutral-200 my-3" />
+              <div className="my-3 h-px" style={{ background: 'var(--line)' }} />
               <div className="flex items-center justify-between">
-                <span className="font-tech font-semibold text-neutral-900">Total</span>
-                <span className="font-future text-xl text-emerald-600">${totalPrice.toFixed(2)}</span>
+                <span className="font-tech font-semibold text-[color:var(--text-primary)]">Total</span>
+                <span className="font-future text-xl text-[color:var(--accent)]">${totalPrice.toFixed(2)}</span>
               </div>
             </div>
 
-            <button 
-              onClick={handleCheckout}
-              className="w-full btn-future"
-            >
+            <button onClick={handleCheckout} className="w-full btn-future">
               <span className="flex items-center justify-center gap-2">
                 Checkout
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="h-4 w-4" />
               </span>
             </button>
 
             <div className="flex gap-3">
               <button
                 onClick={handleClear}
-                className="flex-1 py-2.5 text-neutral-500 text-sm hover:text-red-500 transition-colors font-tech"
+                className="flex-1 py-2.5 font-tech text-sm text-[color:var(--text-secondary)] transition-colors hover:text-[#ff8f56]"
               >
                 Clear Cart
               </button>
@@ -229,7 +198,7 @@ export default function CartDrawer() {
                   setIsCartOpen(false);
                   document.getElementById('shop-vibe')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="flex-1 py-2.5 text-emerald-600 text-sm hover:text-emerald-700 transition-colors font-tech"
+                className="flex-1 py-2.5 font-tech text-sm text-[color:var(--accent)] transition-colors hover:brightness-110"
               >
                 Continue Shopping
               </button>

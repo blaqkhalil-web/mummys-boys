@@ -35,7 +35,7 @@ export default function ArtPrintsSection({ onProductClick }: ArtPrintsSectionPro
     <section
       ref={sectionRef}
       id="art-prints"
-      className="relative py-24 bg-white overflow-hidden"
+      className="relative overflow-hidden py-24"
     >
       {/* Background */}
       <div className="absolute inset-0 bg-grid-future opacity-50" />
@@ -44,12 +44,12 @@ export default function ArtPrintsSection({ onProductClick }: ArtPrintsSectionPro
         {/* Header */}
         <div className={`flex flex-col md:flex-row md:items-end md:justify-between mb-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-100 rounded-lg mb-4">
-              <Palette className="w-4 h-4 text-emerald-600" />
-              <span className="label-tech text-emerald-700">Collectibles</span>
+            <div className="eyebrow-pill mb-4">
+              <Palette className="h-4 w-4 text-[color:var(--accent-strong)]" />
+              <span className="label-tech text-[color:var(--text-secondary)]">Collectibles</span>
             </div>
-            <h2 className="display-section text-neutral-900">Art & Prints</h2>
-            <p className="font-tech text-neutral-500 mt-2 tracking-wide">
+            <h2 className="display-section text-[color:var(--text-primary)]">Art & Prints</h2>
+            <p className="mt-2 font-tech tracking-wide text-[color:var(--text-secondary)]">
               CROP THE DETAILS, FRAME THE DAMAGE, AND TREAT THE PROCESS SHOTS LIKE WALL PIECES.
             </p>
           </div>
@@ -83,7 +83,7 @@ export default function ArtPrintsSection({ onProductClick }: ArtPrintsSectionPro
                 category: 'Art',
               })}
             >
-              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-500 hover:-translate-y-1">
+              <div className="panel-surface relative aspect-[3/4] overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-1 hover:shadow-xl">
                 <img
                   src={print.image}
                   alt={print.name}
@@ -95,10 +95,10 @@ export default function ArtPrintsSection({ onProductClick }: ArtPrintsSectionPro
                 
                 {/* Info */}
                 <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform">
-                  <p className="font-tech font-semibold text-white text-sm">
+                  <p className="font-tech text-sm font-semibold text-white">
                     {print.name}
                   </p>
-                  <p className="font-future text-emerald-400">
+                  <p className="font-future text-[color:var(--accent)]">
                     ${print.price}
                   </p>
                 </div>
@@ -108,15 +108,15 @@ export default function ArtPrintsSection({ onProductClick }: ArtPrintsSectionPro
         </div>
 
         {/* Featured Studio Note */}
-        <div className={`mt-12 p-6 bg-emerald-50 rounded-2xl flex flex-col md:flex-row items-center gap-6 transition-all duration-700 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="w-14 h-14 bg-emerald-500 rounded-xl flex items-center justify-center flex-shrink-0">
+        <div className={`panel-surface mt-12 flex flex-col items-center gap-6 rounded-2xl p-6 transition-all duration-700 delay-500 md:flex-row ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
+          <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl bg-[color:var(--accent)]">
             <Palette className="w-7 h-7 text-white" />
           </div>
           <div className="flex-1 text-center md:text-left">
-            <h3 className="font-tech font-semibold text-lg text-neutral-900 tracking-wide">
+            <h3 className="font-tech text-lg font-semibold tracking-wide text-[color:var(--text-primary)]">
               Studio Note: Detail Shots Over Posters
             </h3>
-            <p className="body-sm text-neutral-500 mt-1">
+            <p className="body-sm mt-1 text-[color:var(--text-secondary)]">
               Every print in this run comes from real MUMMY&apos;S BOYS garment details: repair seams, embroidery hits, hard flash, and denim that already lived a night out.
             </p>
           </div>

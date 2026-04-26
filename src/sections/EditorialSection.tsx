@@ -31,14 +31,14 @@ export default function EditorialSection() {
     <section
       ref={sectionRef}
       id="editorial"
-      className="relative py-24 bg-neutral-900 overflow-hidden"
+      className="section-ink relative overflow-hidden py-24"
     >
       {/* Background */}
       <div className="absolute inset-0 bg-grid-future opacity-20" />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-emerald-500/10 rounded-full blur-3xl" />
 
       <div className="relative max-w-6xl mx-auto px-6 lg:px-8">
-        <div className={`bg-white rounded-3xl overflow-hidden shadow-2xl transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <div className={`panel-surface-strong overflow-hidden rounded-3xl transition-all duration-1000 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}>
           <div className="grid md:grid-cols-2">
             {/* Image */}
             <div className="relative aspect-[4/3] md:aspect-auto">
@@ -51,7 +51,7 @@ export default function EditorialSection() {
               
               {/* Badge */}
               <div className="absolute top-6 left-6">
-                <span className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white label-tech rounded-lg">
+                <span className="inline-flex items-center gap-2 rounded-full bg-black/35 px-4 py-2 label-tech text-[color:var(--accent)] backdrop-blur">
                   <BookOpen className="w-4 h-4" />
                   Editorial
                 </span>
@@ -60,17 +60,17 @@ export default function EditorialSection() {
 
             {/* Content */}
             <div className="p-8 md:p-12 flex flex-col justify-center">
-              <span className="label-tech text-emerald-600 mb-4">Spotlight</span>
+              <span className="label-tech mb-4 text-[color:var(--accent)]">Spotlight</span>
               
-              <h2 className="display-section text-neutral-900 mb-4">
+              <h2 className="display-section mb-4 text-[color:var(--text-primary)]">
                 {featuredStory.title}
               </h2>
               
-              <p className="font-tech text-neutral-500 tracking-wide mb-4">
+              <p className="mb-4 font-tech tracking-wide text-[color:var(--text-secondary)]">
                 {featuredStory.kicker.toUpperCase()}
               </p>
               
-              <p className="body-sm text-neutral-400 mb-8">
+              <p className="body-sm mb-8 text-[color:var(--text-muted)]">
                 {featuredStory.description}
               </p>
 
@@ -99,9 +99,9 @@ export default function EditorialSection() {
               </div>
 
               {/* Author */}
-              <div className="mt-8 pt-6 border-t border-neutral-100">
-                <p className="body-sm text-neutral-400">
-                  Shot on direct flash in the studio. Denim, trims, and finish work by <span className="text-emerald-600 font-medium">MUMMY&apos;S BOYS</span>.
+              <div className="mt-8 border-t pt-6" style={{ borderColor: 'var(--line)' }}>
+                <p className="body-sm text-[color:var(--text-muted)]">
+                  Shot on direct flash in the studio. Denim, trims, and finish work by <span className="font-medium text-[color:var(--accent)]">MUMMY&apos;S BOYS</span>.
                 </p>
               </div>
             </div>

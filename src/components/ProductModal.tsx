@@ -96,7 +96,7 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
     <>
       {/* Backdrop */}
         <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[100] transition-opacity"
+        className="fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm transition-opacity"
         onClick={handleClose}
       />
 
@@ -107,9 +107,9 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
         aria-labelledby="product-modal-title"
         className="fixed left-1/2 top-1/2 z-[101] w-full max-w-4xl -translate-x-1/2 -translate-y-1/2 px-4"
       >
-        <div className="grid max-h-[calc(100vh-2rem)] overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
+        <div className="panel-surface-strong grid max-h-[calc(100vh-2rem)] overflow-hidden rounded-3xl md:grid-cols-2">
           {/* Image */}
-          <div className="relative aspect-square md:aspect-auto bg-neutral-100">
+          <div className="relative aspect-square bg-neutral-100 md:aspect-auto">
             <img
               src={product.image}
               alt={product.name}
@@ -127,8 +127,8 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
                 onClick={handleWishlist}
                 className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${
                   isWishlisted 
-                    ? 'bg-red-500 text-white' 
-                    : 'bg-white/90 backdrop-blur text-neutral-600 hover:text-red-500'
+                    ? 'bg-[#ff8f56] text-white'
+                    : 'bg-white/10 text-white hover:text-[#ff8f56]'
                 }`}
                 aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
               >
@@ -136,7 +136,7 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
               </button>
               <button
                 onClick={handleShare}
-                className="w-10 h-10 rounded-xl bg-white/90 backdrop-blur flex items-center justify-center text-neutral-600 hover:text-emerald-600 transition-all"
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white transition-all hover:text-[color:var(--accent)]"
                 aria-label="Share product"
               >
                 <Share2 className="w-5 h-5" />
@@ -146,7 +146,7 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
             {/* Close (mobile) */}
             <button
               onClick={handleClose}
-              className="absolute bottom-4 right-4 md:hidden w-10 h-10 rounded-xl bg-white/90 backdrop-blur flex items-center justify-center text-neutral-600"
+              className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-white md:hidden"
               aria-label="Close product details"
             >
               <X className="w-5 h-5" />
@@ -158,7 +158,7 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
             {/* Close (desktop) */}
             <button
               onClick={handleClose}
-              className="hidden md:flex self-end p-2 text-neutral-400 hover:text-neutral-900 hover:bg-neutral-100 rounded-lg transition-all mb-4"
+              className="mb-4 hidden self-end rounded-lg p-2 text-[color:var(--text-muted)] transition-all hover:bg-white/5 hover:text-[color:var(--text-primary)] md:flex"
               aria-label="Close product details"
             >
               <X className="w-5 h-5" />
@@ -166,49 +166,49 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
 
             {/* Content */}
             <div className="flex-1">
-              <span className="label-tech text-emerald-600 mb-2 block">
+              <span className="label-tech mb-2 block text-[color:var(--accent)]">
                 {product.category}
               </span>
               
               <h2
                 id="product-modal-title"
-                className="font-tech font-bold text-2xl md:text-3xl text-neutral-900 mb-2 tracking-wide"
+                className="mb-2 font-tech text-2xl font-bold tracking-wide text-[color:var(--text-primary)] md:text-3xl"
               >
                 {product.name}
               </h2>
               
-              <p className="font-future text-2xl text-emerald-600 mb-6">
+              <p className="mb-6 font-future text-2xl text-[color:var(--accent)]">
                 ${product.price}
               </p>
 
               {product.description && (
-                <p className="font-tech text-neutral-600 mb-6 tracking-wide">
+                <p className="mb-6 font-tech tracking-wide text-[color:var(--text-secondary)]">
                   {product.description}
                 </p>
               )}
 
               {(product.collection || product.fit || product.material || product.note) && (
-                <div className="mb-6 space-y-3 rounded-2xl bg-neutral-50 p-4">
+                <div className="panel-surface mb-6 space-y-3 rounded-2xl p-4">
                   {product.collection && (
                     <div className="flex items-start justify-between gap-4">
-                      <span className="label-tech text-neutral-400">Collection</span>
-                      <span className="font-tech text-right text-sm text-neutral-700">{product.collection}</span>
+                      <span className="label-tech text-[color:var(--text-muted)]">Collection</span>
+                      <span className="font-tech text-right text-sm text-[color:var(--text-secondary)]">{product.collection}</span>
                     </div>
                   )}
                   {product.fit && (
                     <div className="flex items-start justify-between gap-4">
-                      <span className="label-tech text-neutral-400">Fit</span>
-                      <span className="font-tech text-right text-sm text-neutral-700">{product.fit}</span>
+                      <span className="label-tech text-[color:var(--text-muted)]">Fit</span>
+                      <span className="font-tech text-right text-sm text-[color:var(--text-secondary)]">{product.fit}</span>
                     </div>
                   )}
                   {product.material && (
                     <div className="flex items-start justify-between gap-4">
-                      <span className="label-tech text-neutral-400">Material</span>
-                      <span className="font-tech text-right text-sm text-neutral-700">{product.material}</span>
+                      <span className="label-tech text-[color:var(--text-muted)]">Material</span>
+                      <span className="font-tech text-right text-sm text-[color:var(--text-secondary)]">{product.material}</span>
                     </div>
                   )}
                   {product.note && (
-                    <p className="body-sm border-t border-neutral-200 pt-3 text-neutral-500">
+                    <p className="body-sm border-t pt-3 text-[color:var(--text-secondary)]" style={{ borderColor: 'var(--line)' }}>
                       {product.note}
                     </p>
                   )}
@@ -218,7 +218,7 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
               {/* Size Selection */}
               {product.sizes && product.sizes.length > 0 && (
                 <div className="mb-6">
-                  <label className="label-tech text-neutral-500 mb-3 block">
+                  <label className="label-tech mb-3 block text-[color:var(--text-muted)]">
                     Select Size
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -228,8 +228,8 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
                         onClick={() => setSelectedSize(size)}
                         className={`w-12 h-12 rounded-xl border-2 font-tech font-semibold text-sm transition-all ${
                           selectedSize === size
-                            ? 'border-emerald-500 bg-emerald-500 text-white'
-                            : 'border-neutral-200 text-neutral-700 hover:border-emerald-300'
+                            ? 'border-[color:var(--accent)] bg-[color:var(--accent)] text-[color:var(--accent-ink)]'
+                            : 'border-[color:var(--line)] text-[color:var(--text-secondary)] hover:border-[color:var(--accent)]'
                         }`}
                       >
                         {size}
@@ -241,12 +241,12 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
 
               {/* Features */}
               <div className="grid grid-cols-2 gap-3 mb-6">
-                <div className="flex items-center gap-2 text-sm text-neutral-500">
-                  <Truck className="w-4 h-4 text-emerald-500" />
+                <div className="flex items-center gap-2 text-sm text-[color:var(--text-secondary)]">
+                  <Truck className="h-4 w-4 text-[color:var(--accent)]" />
                   <span className="font-tech">Free shipping</span>
                 </div>
-                <div className="flex items-center gap-2 text-sm text-neutral-500">
-                  <RotateCcw className="w-4 h-4 text-emerald-500" />
+                <div className="flex items-center gap-2 text-sm text-[color:var(--text-secondary)]">
+                  <RotateCcw className="h-4 w-4 text-[color:var(--accent)]" />
                   <span className="font-tech">30-day returns</span>
                 </div>
               </div>
@@ -254,8 +254,8 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
               {product.details && product.details.length > 0 && (
                 <div className="mb-6 space-y-2">
                   {product.details.map((detail) => (
-                    <div key={detail} className="flex items-center gap-2 text-sm text-neutral-500">
-                      <div className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <div key={detail} className="flex items-center gap-2 text-sm text-[color:var(--text-secondary)]">
+                      <div className="h-1.5 w-1.5 rounded-full bg-[color:var(--accent)]" />
                       <span className="font-tech">{detail}</span>
                     </div>
                   ))}
@@ -264,7 +264,7 @@ export default function ProductModal({ product, isOpen, onClose }: ProductModalP
             </div>
 
             {/* Actions */}
-            <div className="space-y-3 pt-4 border-t border-neutral-100">
+            <div className="space-y-3 border-t pt-4" style={{ borderColor: 'var(--line)' }}>
               <button
                 onClick={handleAddToCart}
                 disabled={isAdding}

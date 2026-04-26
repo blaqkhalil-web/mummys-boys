@@ -30,7 +30,7 @@ export default function MagRackSection() {
     <section
       ref={sectionRef}
       id="mag-rack"
-      className="relative py-24 bg-neutral-50 overflow-hidden"
+      className="relative overflow-hidden py-24"
     >
       {/* Background */}
       <div className="absolute inset-0 bg-grid-future opacity-50" />
@@ -39,12 +39,12 @@ export default function MagRackSection() {
         {/* Header */}
         <div className={`flex flex-col md:flex-row md:items-end md:justify-between mb-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500 rounded-lg mb-4">
-              <BookOpen className="w-4 h-4 text-white" />
-              <span className="label-tech text-white">Reads</span>
+            <div className="eyebrow-pill mb-4">
+              <BookOpen className="h-4 w-4 text-[color:var(--accent-strong)]" />
+              <span className="label-tech text-[color:var(--text-secondary)]">Reads</span>
             </div>
-            <h2 className="display-section text-neutral-900">Mag Rack</h2>
-            <p className="font-tech text-neutral-500 mt-2 tracking-wide">
+            <h2 className="display-section text-[color:var(--text-primary)]">Mag Rack</h2>
+            <p className="mt-2 font-tech tracking-wide text-[color:var(--text-secondary)]">
               STUDIO REPORTS, FIT NOTES, AND PRODUCT STORYLINES CUT FROM THE SAME RAIL AS THE CLOTHES.
             </p>
           </div>
@@ -71,7 +71,7 @@ export default function MagRackSection() {
               className={`group cursor-pointer transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
               style={{ transitionDelay: `${index * 150}ms` }}
             >
-              <div className="relative aspect-[3/4] rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-2">
+              <div className="panel-surface relative aspect-[3/4] overflow-hidden rounded-2xl transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
                 <img
                   src={mag.image}
                   alt={mag.title}
@@ -94,7 +94,7 @@ export default function MagRackSection() {
                       e.stopPropagation();
                       showToast(`Now reading: ${mag.title}`, 'success');
                     }}
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500 text-white text-sm font-tech rounded-lg hover:bg-emerald-600 transition-colors"
+                    className="inline-flex items-center gap-2 rounded-full bg-[color:var(--accent)] px-4 py-2 text-sm font-tech text-[color:var(--accent-ink)] transition-colors hover:brightness-105"
                   >
                     Read Now
                     <ExternalLink className="w-4 h-4" />
@@ -104,10 +104,10 @@ export default function MagRackSection() {
               
               {/* Title Below */}
               <div className="mt-4 text-center">
-                <h3 className="font-tech font-semibold text-lg text-neutral-900 group-hover:text-emerald-600 transition-colors">
+                <h3 className="font-tech text-lg font-semibold text-[color:var(--text-primary)] transition-colors group-hover:text-[color:var(--accent)]">
                   {mag.title}
                 </h3>
-                <p className="label-tech text-neutral-400 mt-1">
+                <p className="label-tech mt-1 text-[color:var(--text-muted)]">
                   {mag.issue}
                 </p>
               </div>
@@ -117,7 +117,7 @@ export default function MagRackSection() {
 
         {/* Subscribe CTA */}
         <div className={`mt-16 text-center transition-all duration-700 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <p className="font-tech text-neutral-500 mb-4 tracking-wide">
+          <p className="mb-4 font-tech tracking-wide text-[color:var(--text-secondary)]">
             WANT THE PROCESS NOTES, NOT JUST THE PRODUCT SHOT?
           </p>
           <button 

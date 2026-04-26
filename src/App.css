@@ -3,10 +3,22 @@ html {
 }
 
 *:focus-visible {
-  outline: 2px solid rgba(20, 16, 14, 0.65);
+  outline: 2px solid rgba(159, 255, 88, 0.72);
   outline-offset: 2px;
 }
 
 img {
-  background: linear-gradient(135deg, rgba(20, 16, 14, 0.06), rgba(20, 16, 14, 0.12));
+  background: linear-gradient(135deg, rgba(184, 255, 125, 0.08), rgba(214, 111, 59, 0.14));
+}
+
+button,
+a,
+input {
+  transition:
+    color 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease,
+    opacity 220ms ease;
 }

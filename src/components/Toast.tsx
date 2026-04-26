@@ -19,10 +19,10 @@ const icons = {
 };
 
 const styles = {
-  success: 'bg-emerald-500 text-white',
-  error: 'bg-red-500 text-white',
-  info: 'bg-blue-500 text-white',
-  warning: 'bg-amber-500 text-white',
+  success: 'text-[color:var(--accent)]',
+  error: 'text-[#ff8f56]',
+  info: 'text-[#86b8ff]',
+  warning: 'text-[#ffd36d]',
 };
 
 export default function Toast({ message, type = 'success', duration = 3000, index = 0, onClose }: ToastProps) {
@@ -46,20 +46,20 @@ export default function Toast({ message, type = 'success', duration = 3000, inde
       role="status"
       aria-live="polite"
       style={{ bottom: `${1.5 + index * 5.25}rem` }}
-      className={`fixed bottom-6 right-6 z-[300] flex items-center gap-3 px-5 py-4 rounded-xl shadow-lg transition-all duration-300 ${styles[type]} ${
+      className={`panel-surface-strong fixed bottom-6 right-6 z-[300] flex items-center gap-3 rounded-2xl px-5 py-4 shadow-lg transition-all duration-300 ${
         isVisible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
       }`}
     >
-      <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center">
+      <div className={`flex h-5 w-5 items-center justify-center rounded-full bg-white/5 ${styles[type]}`}>
         <Icon className="w-3 h-3" />
       </div>
-      <span className="font-tech text-sm tracking-wide">{message}</span>
+      <span className="font-tech text-sm tracking-wide text-[color:var(--text-primary)]">{message}</span>
       <button
         onClick={() => {
           setIsVisible(false);
           setTimeout(onClose, 300);
         }}
-        className="ml-2 p-1 hover:bg-white/20 rounded transition-colors"
+        className="ml-2 rounded p-1 text-[color:var(--text-muted)] transition-colors hover:bg-white/5 hover:text-[color:var(--text-primary)]"
       >
         <X className="w-4 h-4" />
       </button>

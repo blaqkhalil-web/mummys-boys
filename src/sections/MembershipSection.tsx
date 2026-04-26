@@ -73,7 +73,7 @@ export default function MembershipSection() {
     <section
       ref={sectionRef}
       id="membership"
-      className="relative py-24 bg-neutral-50 overflow-hidden"
+      className="relative overflow-hidden py-24"
     >
       {/* Background */}
       <div className="absolute inset-0 bg-grid-future opacity-50" />
@@ -81,9 +81,9 @@ export default function MembershipSection() {
       <div className="relative max-w-6xl mx-auto px-6 lg:px-8">
         {/* Header */}
         <div className={`text-center mb-16 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <span className="label-tech text-emerald-600 mb-4 block">Exclusive</span>
-          <h2 className="display-section text-neutral-900 mb-4">Membership</h2>
-          <p className="font-tech text-neutral-500 max-w-xl mx-auto tracking-wide">
+          <span className="label-tech mb-4 block text-[color:var(--accent)]">Exclusive</span>
+          <h2 className="display-section mb-4 text-[color:var(--text-primary)]">Membership</h2>
+          <p className="mx-auto max-w-xl font-tech tracking-wide text-[color:var(--text-secondary)]">
             JOIN THE INNER CIRCLE. EARLY DROPS, SECRET LINKS, AND PERKS THAT ACTUALLY MATTER.
           </p>
         </div>
@@ -93,16 +93,16 @@ export default function MembershipSection() {
           {perks.map((perk, index) => (
             <div
               key={perk.title}
-              className={`group p-6 bg-white rounded-2xl border border-neutral-100 hover:border-emerald-200 hover:shadow-lg transition-all duration-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+              className={`panel-surface group rounded-2xl p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <div className="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center mb-4 group-hover:bg-emerald-500 transition-colors">
-                <perk.icon className="w-6 h-6 text-emerald-500 group-hover:text-white transition-colors" />
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[color:var(--accent-wash)] transition-colors group-hover:bg-[color:var(--accent)]">
+                <perk.icon className="h-6 w-6 text-[color:var(--accent)] transition-colors group-hover:text-[color:var(--accent-ink)]" />
               </div>
-              <h3 className="font-tech font-semibold text-lg text-neutral-900 mb-1 tracking-wide">
+              <h3 className="mb-1 font-tech text-lg font-semibold tracking-wide text-[color:var(--text-primary)]">
                 {perk.title}
               </h3>
-              <p className="body-sm text-neutral-500">
+              <p className="body-sm text-[color:var(--text-secondary)]">
                 {perk.description}
               </p>
             </div>
@@ -111,26 +111,26 @@ export default function MembershipSection() {
 
         {/* Form Card */}
         <div className={`max-w-md mx-auto transition-all duration-700 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <div className="bg-white rounded-3xl p-8 shadow-xl">
+          <div className="panel-surface-strong rounded-3xl p-8">
             {submitted ? (
               <div className="text-center py-8">
-                <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <Check className="w-8 h-8 text-emerald-600" />
+                <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[color:var(--accent-wash)]">
+                  <Check className="h-8 w-8 text-[color:var(--accent)]" />
                 </div>
-                <h3 className="font-tech font-bold text-xl text-neutral-900 mb-2 tracking-wide">
+                <h3 className="mb-2 font-tech text-xl font-bold tracking-wide text-[color:var(--text-primary)]">
                   YOU&apos;RE IN!
                 </h3>
-                <p className="body-sm text-neutral-500">
+                <p className="body-sm text-[color:var(--text-secondary)]">
                   Welcome to the inner circle. Check your inbox for your welcome pack.
                 </p>
               </div>
             ) : (
               <>
                 <div className="text-center mb-6">
-                  <h3 className="font-tech font-bold text-xl text-neutral-900 mb-1 tracking-wide">
+                  <h3 className="mb-1 font-tech text-xl font-bold tracking-wide text-[color:var(--text-primary)]">
                     Join the Dispatch
                   </h3>
-                  <p className="body-sm text-neutral-500">
+                  <p className="body-sm text-[color:var(--text-secondary)]">
                     Drop alerts, studio notes, and first crack at the strongest denim before public release.
                   </p>
                 </div>
@@ -152,7 +152,7 @@ export default function MembershipSection() {
                   </button>
                 </form>
 
-                <p className="body-sm text-neutral-400 text-center mt-4">
+                <p className="body-sm mt-4 text-center text-[color:var(--text-muted)]">
                   No filler. Just product, process, and drop windows.
                 </p>
               </>

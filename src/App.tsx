@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { CartProvider } from '@/hooks/useCart';
 import { ToastProvider, useToast } from '@/components/Toast';
@@ -21,6 +21,15 @@ import type { Product } from '@/types';
 import './App.css';
 
 function AppContent() {
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window === 'undefined') return 'dark';
+
+    try {
+      return window.localStorage.getItem('mummysTheme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
   const [userName, setUserName] = useState(() => {
     if (typeof window === 'undefined') return '';
 
@@ -35,6 +44,16 @@ function AppContent() {
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const { showToast } = useToast();
   const isLoggedIn = userName.length > 0;
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', theme === 'dark');
+
+    try {
+      window.localStorage.setItem('mummysTheme', theme);
+    } catch {
+      // Ignore storage failures in restricted browser contexts.
+    }
+  }, [theme]);
 
   const handleProductClick = (product: Product) => {
     setSelectedProduct(product);
@@ -67,12 +86,14 @@ function AppContent() {
   };
 
   return (
-    <div className="relative bg-white">
+    <div className="relative min-h-screen overflow-x-hidden bg-transparent text-[color:var(--text-primary)]">
       {/* Navigation */}
       <Navigation 
         onLoginClick={() => setIsLoginOpen(true)} 
         isLoggedIn={isLoggedIn}
         userName={userName}
+        theme={theme}
+        onToggleTheme={() => setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'))}
       />
 
       {/* Cart Drawer */}
@@ -110,14 +131,14 @@ function AppContent() {
       {/* Logged In Indicator */}
       {isLoggedIn && (
         <div className="fixed bottom-6 right-6 z-40">
-          <div className="bg-white/90 backdrop-blur-xl px-4 py-3 rounded-xl flex items-center gap-3 shadow-lg border border-neutral-100">
-            <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-            <span className="font-tech text-sm text-neutral-700 tracking-wide">
+          <div className="panel-surface-strong flex items-center gap-3 px-4 py-3">
+            <div className="h-2 w-2 animate-pulse rounded-full bg-[color:var(--accent-strong)]" />
+            <span className="font-tech text-sm tracking-wide text-[color:var(--text-secondary)]">
               Welcome, {userName}
             </span>
             <button
               onClick={handleLogout}
-              className="text-neutral-400 hover:text-red-500 text-xs ml-2 transition-colors"
+              className="ml-2 text-xs text-[color:var(--text-muted)] hover:text-[#ff8f56]"
             >
               Logout
             </button>

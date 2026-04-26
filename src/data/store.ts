@@ -7,12 +7,14 @@ import type {
   UGCPhoto,
 } from '@/types';
 
+const placeholderImage = '/placeholder-image.svg';
+
 export const featuredProducts: Product[] = [
   {
     id: 'night-shift-rip-denim',
     name: 'Night Shift Rip Denim',
     price: 198,
-    image: '/mb/products/night-rip-denim.jpg',
+    image: placeholderImage,
     category: 'Denim',
     badge: 'Hero Drop',
     collection: 'Night Shift',
@@ -36,7 +38,7 @@ export const dailyDrops: Product[] = [
     id: 'garden-cargo-denim',
     name: 'Garden Cargo Denim',
     price: 212,
-    image: '/mb/products/washed-cargo-denim.jpg',
+    image: placeholderImage,
     category: 'Denim',
     badge: 'Low Stock',
     collection: 'Garden Grunge',
@@ -52,7 +54,7 @@ export const dailyDrops: Product[] = [
     id: 'noir-floral-short',
     name: 'Noir Floral Short',
     price: 134,
-    image: '/mb/products/noir-floral-short-front.jpg',
+    image: placeholderImage,
     category: 'Shorts',
     badge: 'New In',
     collection: 'Night Shift',
@@ -68,7 +70,7 @@ export const dailyDrops: Product[] = [
     id: 'milano-stripe-polo',
     name: 'Milano Stripe Polo',
     price: 118,
-    image: '/mb/products/milano-stripe-polo.jpg',
+    image: placeholderImage,
     category: 'Tops',
     badge: 'Editorial Pick',
     collection: 'Behind the Label',
@@ -86,25 +88,25 @@ export const categories: Category[] = [
   {
     id: 'denim',
     name: 'Denim',
-    image: '/mb/products/night-rip-denim.jpg',
+    image: placeholderImage,
     note: 'Distressed, embroidered, washed, and monogrammed.',
   },
   {
     id: 'shorts',
     name: 'Shorts',
-    image: '/mb/products/noir-floral-short-front.jpg',
+    image: placeholderImage,
     note: 'Studio-lit jorts and mesh cuts with real shape.',
   },
   {
     id: 'tops',
     name: 'Tops',
-    image: '/mb/products/milano-stripe-polo.jpg',
+    image: placeholderImage,
     note: 'Deconstructed polos, blank layers, and one-off graphics.',
   },
   {
     id: 'field-notes',
     name: 'Field Notes',
-    image: '/mb/editorial/hand-finish.jpg',
+    image: placeholderImage,
     note: 'Process shots, trims, tags, and handwork from the studio floor.',
   },
 ];
@@ -118,7 +120,7 @@ export const allProducts: Product[] = [
     id: 'bleached-monogram-denim',
     name: 'Bleached Monogram Denim',
     price: 224,
-    image: '/mb/products/bleached-monogram-rip.jpg',
+    image: placeholderImage,
     category: 'Denim',
     badge: 'Statement Fit',
     collection: 'Garden Grunge',
@@ -135,7 +137,7 @@ export const allProducts: Product[] = [
     id: 'stone-black-straight',
     name: 'Stone Black Straight',
     price: 176,
-    image: '/mb/products/stone-black-straight.jpg',
+    image: placeholderImage,
     category: 'Denim',
     badge: 'Daily Rotation',
     collection: 'Night Shift',
@@ -151,7 +153,7 @@ export const allProducts: Product[] = [
     id: 'everyday-light-wash',
     name: 'Everyday Light Wash',
     price: 154,
-    image: '/mb/products/everyday-light-wash.jpg',
+    image: placeholderImage,
     category: 'Denim',
     badge: 'Core Line',
     collection: 'Behind the Label',
@@ -167,7 +169,7 @@ export const allProducts: Product[] = [
     id: 'acid-logo-jort',
     name: 'Acid Logo Jort',
     price: 128,
-    image: '/mb/products/acid-logo-jort.jpg',
+    image: placeholderImage,
     category: 'Shorts',
     badge: 'Summer Edit',
     collection: 'Night Shift',
@@ -183,7 +185,7 @@ export const allProducts: Product[] = [
     id: 'crystal-mesh-short',
     name: 'Crystal Mesh Short',
     price: 96,
-    image: '/mb/products/crystal-mesh-short.jpg',
+    image: placeholderImage,
     category: 'Shorts',
     badge: 'Flash Favorite',
     collection: 'Studio Run',
@@ -201,28 +203,28 @@ export const prints: Print[] = [
   {
     id: 'detail-garden',
     name: 'Garden Stitch Detail',
-    image: '/mb/editorial/garden-detail.jpg',
+    image: placeholderImage,
     price: 212,
     subtitle: 'Embroidery, abrasion, and blue-wash texture in close.',
   },
   {
     id: 'detail-zip',
     name: 'Zip & Repair Study',
-    image: '/mb/editorial/zip-detail.jpg',
+    image: placeholderImage,
     price: 224,
     subtitle: 'Hardware, repair seams, and one very deliberate pull.',
   },
   {
     id: 'detail-monogram',
     name: 'Monogram Burn Detail',
-    image: '/mb/products/bleached-monogram-detail.jpg',
+    image: placeholderImage,
     price: 224,
     subtitle: 'Bleached texture with BB monogram ghosts underneath.',
   },
   {
     id: 'detail-hand',
     name: 'Hand Finish Shot',
-    image: '/mb/editorial/hand-finish.jpg',
+    image: placeholderImage,
     price: 198,
     subtitle: 'The studio floor, a grip on the denim, and zero polish.',
   },
@@ -232,7 +234,7 @@ export const editorialStories: EditorialStory[] = [
   {
     id: 'garden-grunge',
     title: 'Garden Grunge',
-    image: '/mb/editorial/garden-detail.jpg',
+    image: placeholderImage,
     tag: 'Story 01',
     kicker: 'Floral damage done on denim, not wallpaper.',
     description:
@@ -241,7 +243,7 @@ export const editorialStories: EditorialStory[] = [
   {
     id: 'night-shift',
     title: 'Night Shift',
-    image: '/mb/stories/noir-short-model.jpg',
+    image: placeholderImage,
     tag: 'Story 02',
     kicker: 'Black wash, flash hits, and pieces built to read after dark.',
     description:
@@ -250,7 +252,7 @@ export const editorialStories: EditorialStory[] = [
   {
     id: 'behind-the-label',
     title: 'Behind the Label',
-    image: '/mb/editorial/hand-finish.jpg',
+    image: placeholderImage,
     tag: 'Story 03',
     kicker: 'Trims, tags, and the hand that turns a sample into a product.',
     description:
@@ -262,31 +264,31 @@ export const magazines: Magazine[] = [
   {
     id: 'journal-01',
     title: 'Field Notes: Denim First',
-    image: '/mb/products/washed-cargo-denim.jpg',
+    image: placeholderImage,
     issue: 'Assortment Memo / March 2026',
     excerpt: 'Why the page leads with washed blue and blackout denim before anything else.',
   },
   {
     id: 'journal-02',
     title: 'The Short Edit',
-    image: '/mb/stories/crystal-short-model.png',
+    image: placeholderImage,
     issue: 'Styling Sheet / March 2026',
     excerpt: 'Three short silhouettes that break the denim wall without killing the attitude.',
   },
   {
     id: 'journal-03',
     title: 'From Rail to Checkout',
-    image: '/mb/editorial/zip-detail.jpg',
+    image: placeholderImage,
     issue: 'Studio Report / March 2026',
     excerpt: 'How labels, flash, and close-up details make a product page feel earned.',
   },
 ];
 
 export const ugcPhotos: UGCPhoto[] = [
-  { id: 'mood-01', image: '/mb/products/night-rip-denim.jpg', username: 'Night Shift Denim' },
-  { id: 'mood-02', image: '/mb/products/noir-floral-short-back.jpg', username: 'Noir Floral Back View' },
-  { id: 'mood-03', image: '/mb/products/crystal-mesh-short.jpg', username: 'Crystal Mesh Flat' },
-  { id: 'mood-04', image: '/mb/stories/noir-short-model.jpg', username: 'Studio Fit Check' },
-  { id: 'mood-05', image: '/mb/products/milano-stripe-polo.jpg', username: 'Milano Knit' },
-  { id: 'mood-06', image: '/mb/editorial/garden-detail.jpg', username: 'Garden Detail' },
+  { id: 'mood-01', image: placeholderImage, username: 'Night Shift Denim' },
+  { id: 'mood-02', image: placeholderImage, username: 'Noir Floral Back View' },
+  { id: 'mood-03', image: placeholderImage, username: 'Crystal Mesh Flat' },
+  { id: 'mood-04', image: placeholderImage, username: 'Studio Fit Check' },
+  { id: 'mood-05', image: placeholderImage, username: 'Milano Knit' },
+  { id: 'mood-06', image: placeholderImage, username: 'Garden Detail' },
 ];

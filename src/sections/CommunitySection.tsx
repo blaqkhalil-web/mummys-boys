@@ -55,7 +55,7 @@ export default function CommunitySection() {
     <section
       ref={sectionRef}
       id="community"
-      className="relative py-24 bg-white overflow-hidden"
+      className="relative overflow-hidden py-24"
     >
       {/* Background */}
       <div className="absolute inset-0 bg-grid-future opacity-50" />
@@ -64,12 +64,12 @@ export default function CommunitySection() {
         {/* Header */}
         <div className={`flex flex-col md:flex-row md:items-end md:justify-between mb-12 transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div>
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-500 rounded-lg mb-4">
-              <Camera className="w-4 h-4 text-white" />
-              <span className="label-tech text-white">Community</span>
+            <div className="eyebrow-pill mb-4">
+              <Camera className="h-4 w-4 text-[color:var(--accent-strong)]" />
+              <span className="label-tech text-[color:var(--text-secondary)]">Community</span>
             </div>
-            <h2 className="display-section text-neutral-900">Community Picks</h2>
-            <p className="font-tech text-neutral-500 mt-2 tracking-wide">
+            <h2 className="display-section text-[color:var(--text-primary)]">Community Picks</h2>
+            <p className="mt-2 font-tech tracking-wide text-[color:var(--text-secondary)]">
               AFTER-DARK FIT CHECKS, DENIM CLOSE-UPS, AND FLASH-LIT PROOF THE CLOTHES HIT OFF THE RAIL.
             </p>
           </div>
@@ -90,7 +90,7 @@ export default function CommunitySection() {
           {ugcPhotos.map((photo, index) => (
             <div
               key={photo.id}
-              className={`group relative aspect-square rounded-2xl overflow-hidden cursor-pointer transition-all duration-700 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+              className={`panel-surface group relative aspect-square cursor-pointer overflow-hidden rounded-2xl transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'}`}
               style={{ transitionDelay: `${index * 100}ms` }}
             >
               <img
@@ -112,7 +112,7 @@ export default function CommunitySection() {
                     }}
                     className={`p-2 rounded-xl transition-all ${
                       likedPhotos.has(photo.id)
-                        ? 'bg-red-500 text-white'
+                        ? 'bg-[#ff8f56] text-white'
                         : 'bg-white/20 text-white hover:bg-white/30'
                     }`}
                   >
@@ -147,10 +147,10 @@ export default function CommunitySection() {
                 </div>
                 
                 {photo.username && (
-                  <span className="text-white font-tech text-sm">
-                    {photo.username}
-                  </span>
-                )}
+                    <span className="font-tech text-sm text-white">
+                      {photo.username}
+                    </span>
+                  )}
               </div>
             </div>
           ))}
@@ -159,16 +159,16 @@ export default function CommunitySection() {
         {/* Stats */}
         <div className={`mt-12 flex flex-wrap justify-center gap-8 md:gap-12 transition-all duration-700 delay-500 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
           <div className="text-center">
-            <p className="font-future text-3xl text-emerald-600">2.5K</p>
-            <p className="label-tech text-neutral-400 mt-1">Fit Checks</p>
+            <p className="font-future text-3xl text-[color:var(--accent)]">2.5K</p>
+            <p className="label-tech mt-1 text-[color:var(--text-muted)]">Fit Checks</p>
           </div>
           <div className="text-center">
-            <p className="font-future text-3xl text-emerald-600">15K</p>
-            <p className="label-tech text-neutral-400 mt-1">Saves</p>
+            <p className="font-future text-3xl text-[color:var(--accent)]">15K</p>
+            <p className="label-tech mt-1 text-[color:var(--text-muted)]">Saves</p>
           </div>
           <div className="text-center">
-            <p className="font-future text-3xl text-emerald-600">500+</p>
-            <p className="label-tech text-neutral-400 mt-1">Night Owls</p>
+            <p className="font-future text-3xl text-[color:var(--accent)]">500+</p>
+            <p className="label-tech mt-1 text-[color:var(--text-muted)]">Night Owls</p>
           </div>
         </div>
       </div>
